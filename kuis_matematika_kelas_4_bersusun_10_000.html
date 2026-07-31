@@ -67,32 +67,11 @@
 
     <main class="max-w-4xl mx-auto px-4 pt-6 space-y-8">
 
-        <section class="bg-white rounded-3xl border-4 border-slate-900 p-5 sm:p-6 comic-card space-y-4">
-            <div class="flex items-center justify-between flex-wrap gap-2 border-b-2 border-slate-100 pb-3">
-                <div class="flex items-center gap-3">
-                    <span class="p-2.5 bg-amber-400 text-slate-900 border-2 border-slate-900 rounded-2xl font-black text-lg">
-                        🔥 1
-                    </span>
-                    <div>
-                        <h2 class="text-xl font-black text-slate-900">Warm-Up (Pemanasan Cepat)</h2>
-                        <p class="text-xs font-bold text-slate-500">Selesaikan 8 soal kilat ini untuk mengasah otakmu!</p>
-                    </div>
-                </div>
-                <div id="warmup-score" class="bg-indigo-100 border-2 border-slate-900 px-3 py-1 rounded-xl font-black text-xs text-indigo-900">
-                    Progres: 0 / 8 Selesai
-                </div>
-            </div>
-
-            <div id="warmup-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <!-- Dynamic Warm-up questions injected via JS -->
-            </div>
-        </section>
-
         <section class="bg-white rounded-3xl border-4 border-slate-900 p-5 sm:p-6 comic-card space-y-5">
             <div class="flex items-center justify-between flex-wrap gap-2 border-b-2 border-slate-100 pb-3">
                 <div class="flex items-center gap-3">
                     <span class="p-2.5 bg-indigo-600 text-white border-2 border-slate-900 rounded-2xl font-black text-lg">
-                        ⚡ 2
+                        ⚡
                     </span>
                     <div>
                         <h2 class="text-xl font-black text-slate-900">Kuis Utama 30 Soal Master</h2>
@@ -214,56 +193,6 @@
                 } catch(e) {}
             }
         };
-
-        const warmupData = [
-            { id: 1, q: "300 + 400 = ...", opts: [700, 600, 800], ans: 700 },
-            { id: 2, q: "1.000 - 400 = ...", opts: [600, 500, 700], ans: 600 },
-            { id: 3, q: "2.500 + 500 = ...", opts: [3000, 2800, 3500], ans: 3000 },
-            { id: 4, q: "5.000 - 1 = ...", opts: [4999, 4990, 4000], ans: 4999 },
-            { id: 5, q: "4.200 + 1.300 = ...", opts: [5500, 5400, 5600], ans: 5500 },
-            { id: 6, q: "8.000 - 2.000 = ...", opts: [6000, 5000, 7000], ans: 6000 },
-            { id: 7, q: "6.500 + 2.500 = ...", opts: [9000, 8500, 9500], ans: 9000 },
-            { id: 8, q: "10.000 - 1 = ...", opts: [9999, 9990, 9000], ans: 9999 }
-        ];
-
-        let warmupSolved = new Array(warmupData.length).fill(false);
-
-        function initWarmup() {
-            const grid = document.getElementById('warmup-grid');
-            if (!grid) return;
-
-            grid.innerHTML = warmupData.map((item, idx) => `
-                <div class="p-3 bg-slate-50 border-2 border-slate-900 rounded-2xl flex items-center justify-between gap-2">
-                    <span class="font-black text-xs sm:text-sm text-slate-800">#${item.id}. ${item.q}</span>
-                    <div class="flex items-center gap-1.5" id="warmup-opts-${idx}">
-                        ${item.opts.map(opt => `
-                            <button onclick="checkWarmup(${idx}, ${opt}, this)" class="comic-btn px-2.5 py-1 bg-white border border-slate-900 rounded-lg text-xs font-black hover:bg-amber-200">
-                                ${opt.toLocaleString('id-ID')}
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        function checkWarmup(idx, chosen, btn) {
-            if (warmupSolved[idx]) return;
-            const target = warmupData[idx];
-            if (chosen === target.ans) {
-                SoundFX.playSuccess();
-                warmupSolved[idx] = true;
-                btn.className = "px-2.5 py-1 bg-emerald-400 border border-slate-900 rounded-lg text-xs font-black text-slate-900";
-                btn.innerHTML = `${chosen.toLocaleString('id-ID')} ✅`;
-                const container = document.getElementById(`warmup-opts-${idx}`);
-                Array.from(container.children).forEach(b => { if (b !== btn) b.disabled = true; b.classList.add('opacity-40'); });
-            } else {
-                SoundFX.playWrong();
-                btn.className = "px-2.5 py-1 bg-rose-400 border border-slate-900 rounded-lg text-xs font-black text-white";
-            }
-
-            const solvedCount = warmupSolved.filter(Boolean).length;
-            document.getElementById('warmup-score').textContent = `Progres: ${solvedCount} / 8 Selesai`;
-        }
 
         const mainQuizData = [
             // Kategori 1: Penjumlahan & Pengurangan Biasa (10 Soal)
@@ -558,7 +487,6 @@
         function clearScratchpad() { if (ctx && canvas) ctx.clearRect(0, 0, canvas.width, canvas.height); }
 
         window.onload = function() {
-            initWarmup();
             renderMainQuizCard();
         };
     </script>
